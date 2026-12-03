@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion';
+import { EXTERNAL_LINKS } from '@/constants';
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -43,7 +44,7 @@ export const Footer = () => {
               </p>
               <div className="flex space-x-4 pt-4">
                 <motion.a
-                  href="https://x.com/Aidoit_dev"
+                  href={EXTERNAL_LINKS.TWITTER}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white/60 hover:text-white transition-colors"
@@ -54,7 +55,7 @@ export const Footer = () => {
                   </svg>
                 </motion.a>
                 <motion.a
-                  href="https://linkedin.com"
+                  href={EXTERNAL_LINKS.LINKEDIN}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white/60 hover:text-white transition-colors"
@@ -65,7 +66,7 @@ export const Footer = () => {
                   </svg>
                 </motion.a>
                 <motion.a
-                  href="https://github.com"
+                  href={EXTERNAL_LINKS.GITHUB}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white/60 hover:text-white transition-colors"
@@ -85,7 +86,7 @@ export const Footer = () => {
                 <li><Link href="#how-it-works" className="text-white/70 hover:text-white transition-colors text-sm">How It Works</Link></li>
                 <li><Link href="#pricing" className="text-white/70 hover:text-white transition-colors text-sm">Pricing</Link></li>
                 <li><Link href="#" className="text-white/70 hover:text-white transition-colors text-sm">Features</Link></li>
-                <li><Link href="https://cal.com/aidoit.dev/mvp" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white transition-colors text-sm">Book a Call</Link></li>
+                <li><Link href={EXTERNAL_LINKS.CALENDAR} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white transition-colors text-sm">Book a Call</Link></li>
               </ul>
             </motion.div>
 
@@ -120,7 +121,7 @@ export const Footer = () => {
                 </p>
               </div>
               <Link
-                href="https://cal.com/aidoit.dev/mvp"
+                href={EXTERNAL_LINKS.CALENDAR}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-blue-500/20 border border-blue-500/50 rounded-lg text-blue-400 hover:bg-blue-500/30 transition-all text-sm font-medium"

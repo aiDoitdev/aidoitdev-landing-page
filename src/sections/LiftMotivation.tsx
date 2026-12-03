@@ -3,6 +3,7 @@
 import Button from "@/components/common/Button";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { EXTERNAL_LINKS } from "@/constants";
 
 export const LiftMotivation = () => {
   return (
@@ -37,7 +38,7 @@ export const LiftMotivation = () => {
             className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
           >
             <Link
-              href="https://cal.com/aidoit.dev/mvp"
+              href={EXTERNAL_LINKS.CALENDAR}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl font-semibold text-white hover:shadow-2xl hover:shadow-blue-500/50 transition-all duration-300 text-lg"

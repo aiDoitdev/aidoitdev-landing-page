@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { EXTERNAL_LINKS } from "@/constants";
 
 export const CallToAction = () => {
   return (
@@ -42,7 +43,7 @@ export const CallToAction = () => {
           >
             {/* Primary CTA */}
             <Link
-              href="https://cal.com/aidoit.dev/mvp"
+              href={EXTERNAL_LINKS.CALENDAR}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl font-semibold text-white hover:shadow-2xl hover:shadow-blue-500/50 transition-all duration-300"
@@ -58,7 +59,7 @@ export const CallToAction = () => {
 
             {/* Secondary CTA */}
             <Link
-              href="https://cal.com/aidoit.dev/mvp"
+              href={EXTERNAL_LINKS.CALENDAR}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/20 rounded-xl font-semibold text-white hover:bg-white/20 transition-all duration-300"

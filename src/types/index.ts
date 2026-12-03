@@ -109,11 +109,3 @@ export interface AppConfig {
     googleTagManagerId: string;
   };
 }
-
-/**
- * Supabase client configuration
- */
-export interface SupabaseConfig {
-  url: string | undefined;
-  anonKey: string | undefined;
-}

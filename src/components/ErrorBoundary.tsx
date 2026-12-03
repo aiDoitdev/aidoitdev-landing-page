@@ -61,7 +61,11 @@ export class ErrorBoundary extends React.Component<Props, State> {
           <h2 className="text-red-800 font-semibold">
             Something went wrong{this.props.name ? ` in ${this.props.name}` : ""}
           </h2>
-          <p className="text-red-700 text-sm mt-2">{this.state.error?.message}</p>
+          <p className="text-red-700 text-sm mt-2">
+            {process.env.NODE_ENV === "development"
+              ? this.state.error?.message
+              : "Please refresh the page and try again."}
+          </p>
           {process.env.NODE_ENV === "development" && (
             <pre className="text-xs mt-2 bg-red-100 p-2 rounded overflow-auto">
               {this.state.error?.stack}

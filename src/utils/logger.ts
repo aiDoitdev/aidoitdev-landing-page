@@ -37,7 +37,7 @@ class Logger {
    * Log info message
    */
   info(message: string, data?: unknown): void {
-    if (typeof console !== "undefined") {
+    if (this.isDevelopment && typeof console !== "undefined") {
       console.info(this.format("info", message, data));
     }
   }

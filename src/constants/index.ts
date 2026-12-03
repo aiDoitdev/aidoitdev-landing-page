@@ -2,6 +2,9 @@
  * @fileoverview Global constants for the AiDOiT landing page
  */
 
+import { httpsUrl } from "@/utils/safeUrl";
+import { sanitizeAnalyticsId } from "@/utils/analyticsId";
+
 /* ============================================================================
  * SITE METADATA
  * ============================================================================ */
@@ -20,11 +23,18 @@ export const SITE_METADATA = {
  * NAVIGATION & LINKS
  * ============================================================================ */
 
-export const EXTERNAL_LINKS = {
+const DEFAULT_EXTERNAL_LINKS = {
   CALENDAR: "https://cal.com/aidoit.dev/mvp",
   TWITTER: "https://x.com/Aidoit_dev",
-  LINKEDIN: "https://linkedin.com",
-  GITHUB: "https://github.com",
+  LINKEDIN: "https://www.linkedin.com/",
+  GITHUB: "https://github.com/",
+} as const;
+
+export const EXTERNAL_LINKS = {
+  CALENDAR: httpsUrl(process.env.NEXT_PUBLIC_CALENDAR_URL, DEFAULT_EXTERNAL_LINKS.CALENDAR),
+  TWITTER: httpsUrl(process.env.NEXT_PUBLIC_TWITTER_URL, DEFAULT_EXTERNAL_LINKS.TWITTER),
+  LINKEDIN: httpsUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL, DEFAULT_EXTERNAL_LINKS.LINKEDIN),
+  GITHUB: httpsUrl(process.env.NEXT_PUBLIC_GITHUB_URL, DEFAULT_EXTERNAL_LINKS.GITHUB),
 } as const;
 
 export const NAVIGATION_LINKS = {
@@ -125,20 +135,11 @@ export const FOOTER_CONFIG = {
 } as const;
 
 /* ============================================================================
- * SUPABASE CONFIG
- * ============================================================================ */
-
-export const SUPABASE_CONFIG = {
-  URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
-  ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-} as const;
-
-/* ============================================================================
  * GOOGLE ANALYTICS CONFIG
  * ============================================================================ */
 
 export const ANALYTICS_CONFIG = {
-  GTM_ID: process.env.NEXT_PUBLIC_GTM_ID || "G-XXXXXXXXXX",
+  GTM_ID: sanitizeAnalyticsId(process.env.NEXT_PUBLIC_GTM_ID),
 } as const;
 
 /* ============================================================================

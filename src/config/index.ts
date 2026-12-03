@@ -2,21 +2,20 @@
  * @fileoverview Application configuration and environment variables
  */
 
-import { SUPABASE_CONFIG, ANALYTICS_CONFIG, SITE_METADATA } from "@/constants";
-import type { AppConfig, SupabaseConfig } from "@/types";
+import { ANALYTICS_CONFIG, EXTERNAL_LINKS, SITE_METADATA } from "@/constants";
+import type { AppConfig } from "@/types";
 
 /**
- * Validates that required environment variables are set
- * @throws Error if any required environment variables are missing
+ * Warn when required server environment variables are missing.
+ * Values are never printed.
  */
 const validateEnvironmentVariables = (): void => {
-  const requiredVars = ["NEXT_PUBLIC_SUPABASE_URL"];
-
+  const requiredVars = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"];
   const missingVars = requiredVars.filter((varName) => !process.env[varName]);
 
   if (missingVars.length > 0) {
     console.warn(
-      `Warning: Missing environment variables: ${missingVars.join(", ")}. Some features may not work correctly.`
+      `Warning: Missing environment variables: ${missingVars.join(", ")}. The waitlist will not accept signups.`
     );
   }
 };
@@ -28,21 +27,13 @@ export const appConfig: AppConfig = {
   siteTitle: SITE_METADATA.TITLE,
   siteDescription: SITE_METADATA.DESCRIPTION,
   siteUrl: SITE_METADATA.URL,
-  calendarUrl: process.env.NEXT_PUBLIC_CALENDAR_URL || "https://cal.com/aidoit.dev/mvp",
-  twitterUrl: process.env.NEXT_PUBLIC_TWITTER_URL || "https://x.com/Aidoit_dev",
-  linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://linkedin.com",
-  githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com",
+  calendarUrl: EXTERNAL_LINKS.CALENDAR,
+  twitterUrl: EXTERNAL_LINKS.TWITTER,
+  linkedinUrl: EXTERNAL_LINKS.LINKEDIN,
+  githubUrl: EXTERNAL_LINKS.GITHUB,
   analytics: {
     googleTagManagerId: ANALYTICS_CONFIG.GTM_ID,
   },
-};
-
-/**
- * Supabase configuration
- */
-export const supabaseConfig: SupabaseConfig = {
-  url: SUPABASE_CONFIG.URL,
-  anonKey: SUPABASE_CONFIG.ANON_KEY,
 };
 
 /**
@@ -54,16 +45,11 @@ export const environment = {
   isTesting: process.env.NODE_ENV === "test",
 } as const;
 
-/**
- * Validate environment on module load
- */
 if (typeof window === "undefined") {
-  // Server-side only validation
   validateEnvironmentVariables();
 }
 
 export default {
   app: appConfig,
-  supabase: supabaseConfig,
   environment,
 };

@@ -7,15 +7,9 @@
 
 import React, { useState, useCallback } from "react";
 import { MdPerson } from "react-icons/md";
-import { supabase } from "@/utils/supabaseClient";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { createLogger } from "@/utils/logger";
-
-const logger = createLogger("EmailInput");
-
-/* Email validation regex pattern */
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { isValidEmail, MAX_EMAIL_LENGTH } from "@/utils/email";
 
 interface EmailInputProps {
   /** Callback when email is successfully subscribed */
@@ -39,78 +33,60 @@ const EmailInput: React.FC<EmailInputProps> = ({
   const [isLoading, setIsLoading] = useState(false);
 
   /**
-   * Validate email format
-   */
-  const validateEmail = useCallback((value: string): boolean => {
-    return EMAIL_REGEX.test(value);
-  }, []);
-
-  /**
    * Handle email input change with validation
    */
-  const handleEmailChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const value = e.target.value;
-      setEmail(value);
-      setIsValid(value === "" || validateEmail(value));
-    },
-    [validateEmail]
-  );
+  const handleEmailChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.slice(0, MAX_EMAIL_LENGTH);
+    setEmail(value);
+    setIsValid(value === "" || isValidEmail(value));
+  }, []);
 
   /**
    * Handle form submission
    */
   const handleSubmit = useCallback(async (): Promise<void> => {
+    const trimmedEmail = email.trim();
+
+    if (!isValidEmail(trimmedEmail)) {
+      setIsValid(false);
+      toast.error("Invalid Email Buddy!", {
+        position: "bottom-center",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+
     try {
-      const trimmedEmail = email.trim();
+      const response = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmedEmail }),
+      });
 
-      /* Validate email input */
-      if (!trimmedEmail || !isValid) {
-        toast.error("Invalid Email Buddy!", {
-          position: "bottom-center",
-        });
+      if (!response.ok) {
+        const message =
+          response.status === 429
+            ? "Too many attempts. Please try again later."
+            : "Failed to Subscribe, please try again";
+        toast.error(message, { position: "bottom-center" });
         return;
       }
 
-      setIsLoading(true);
-
-      /* Insert email into Supabase */
-      const { error } = await supabase.from("email").insert([{ email: trimmedEmail }]);
-
-      if (error) {
-        logger.error("Failed to subscribe email:", error);
-
-        /* Handle duplicate email error */
-        if (error.code === "23505") {
-          toast.info("You're already in our waitlist! 🎉", {
-            position: "bottom-center",
-          });
-        } else {
-          toast.error("Failed to Subscribe, please try again", {
-            position: "bottom-center",
-          });
-        }
-        return;
-      }
-
-      /* Success handling */
-      toast.success("Boom! You're In!", {
+      toast.success("You're on the list.", {
         position: "bottom-center",
       });
 
       setEmail("");
       onSuccess?.(trimmedEmail);
-
-      logger.info("Email subscribed successfully:", { email: trimmedEmail });
-    } catch (error) {
-      logger.error("Unexpected error during subscription:", error);
+    } catch {
       toast.error("Something went wrong, please try again later", {
         position: "bottom-center",
       });
     } finally {
       setIsLoading(false);
     }
-  }, [email, isValid, onSuccess]);
+  }, [email, onSuccess]);
 
   /**
    * Handle Enter key press
@@ -138,6 +114,8 @@ const EmailInput: React.FC<EmailInputProps> = ({
             onChange={handleEmailChange}
             onKeyPress={handleKeyPress}
             placeholder={placeholder}
+            maxLength={MAX_EMAIL_LENGTH}
+            autoComplete="email"
             disabled={isLoading}
             aria-label="Email address"
             className={`w-full p-3 pl-10 border ${

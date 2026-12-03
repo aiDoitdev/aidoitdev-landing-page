@@ -46,7 +46,7 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
     <html lang="en">
       <head>
         {/* Google Analytics Configuration */}
-        {ANALYTICS_CONFIG.GTM_ID && ANALYTICS_CONFIG.GTM_ID !== "G-XXXXXXXXXX" && (
+        {ANALYTICS_CONFIG.GTM_ID ? (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_CONFIG.GTM_ID}`}
@@ -60,21 +60,16 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
                   gtag('js', new Date());
-                  gtag('config', '${ANALYTICS_CONFIG.GTM_ID}', {
+                  gtag('config', ${JSON.stringify(ANALYTICS_CONFIG.GTM_ID)}, {
                     page_path: window.location.pathname,
                   });
-                  
-                  // Track custom events
-                  window.trackEvent = (eventName, eventData) => {
-                    gtag('event', eventName, eventData);
-                  };
-                  
-                  // Track CTA clicks
+
                   document.addEventListener('click', function(e) {
-                    if (e.target.closest('a[href*="cal.com"]')) {
+                    var link = e.target && e.target.closest ? e.target.closest('a[href*="cal.com"]') : null;
+                    if (link) {
                       gtag('event', 'schedule_call', {
                         'event_category': 'engagement',
-                        'event_label': e.target.closest('a[href*="cal.com"]')?.textContent
+                        'event_label': link.textContent
                       });
                     }
                   });
@@ -82,7 +77,7 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
               }}
             />
           </>
-        )}
+        ) : null}
       </head>
       <body
         className={twMerge(

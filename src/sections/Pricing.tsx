@@ -3,6 +3,7 @@
 import Button from "@/components/common/Button";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { EXTERNAL_LINKS } from "@/constants";
 
 // Define types for our pricing data
 type PricingFeature = {
@@ -151,7 +152,7 @@ export const Pricing = () => {
 
                 {/* CTA Button */}
                 <Link
-                  href="https://cal.com/aidoit.dev/mvp"
+                  href={EXTERNAL_LINKS.CALENDAR}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`w-full py-3 px-6 rounded-lg font-semibold mb-8 text-center transition-all duration-300 ${
@@ -193,7 +194,7 @@ export const Pricing = () => {
             Have questions? Let's discuss what works best for your project.
           </p>
           <Link
-            href="https://cal.com/aidoit.dev/mvp"
+            href={EXTERNAL_LINKS.CALENDAR}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-8 py-3 bg-white/10 border border-white/20 rounded-lg text-white hover:bg-white/20 transition-all"
