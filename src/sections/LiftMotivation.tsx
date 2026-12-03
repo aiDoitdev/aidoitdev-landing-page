@@ -3,7 +3,7 @@
 import Button from "@/components/common/Button";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { EXTERNAL_LINKS } from "@/constants";
+import { EXTERNAL_LINKS, HERO_CONFIG } from "@/constants";
 
 export const LiftMotivation = () => {
   return (
@@ -62,7 +62,7 @@ export const LiftMotivation = () => {
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-orange-400 rounded-full animate-pulse" />
               <span className="text-orange-400 text-sm font-medium">
-                ⚡ Only 3 Slots Left for March
+                ⚡ Only 3 Slots Left for {HERO_CONFIG.AVAILABLE_DATE}
               </span>
             </div>
           </motion.div>

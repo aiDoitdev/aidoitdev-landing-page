@@ -146,9 +146,9 @@ export const Hero: React.FC = () => {
             <span className="text-sm text-white/80">
               <span className="sm:inline hidden">
                 ⏰ Limited Availability: Only {HERO_CONFIG.AVAILABLE_SPOTS} spots remaining for{" "}
-                {HERO_CONFIG.AVAILABLE_MONTH}
+                {HERO_CONFIG.AVAILABLE_DATE}
               </span>
-              <span className="sm:hidden">{HERO_CONFIG.AVAILABLE_SPOTS} spots left for {HERO_CONFIG.AVAILABLE_MONTH}</span>
+              <span className="sm:hidden">{HERO_CONFIG.AVAILABLE_SPOTS} spots left for {HERO_CONFIG.AVAILABLE_DATE}</span>
             </span>
           </motion.div>
         </motion.div>

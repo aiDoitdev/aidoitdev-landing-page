@@ -88,7 +88,7 @@ export const COLORS = {
 
 export const HERO_CONFIG = {
   AVAILABLE_SPOTS: 3,
-  AVAILABLE_MONTH: "March",
+  AVAILABLE_DATE: "3 Dec, 2026",
   HEADLINE_1: "Launch Your Ai MVP",
   HEADLINE_2: "In 1 Week.",
   HEADLINE_3: "",

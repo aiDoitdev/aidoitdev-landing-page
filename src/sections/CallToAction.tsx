@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { EXTERNAL_LINKS } from "@/constants";
+import { EXTERNAL_LINKS, HERO_CONFIG } from "@/constants";
 
 export const CallToAction = () => {
   return (
@@ -113,7 +113,7 @@ export const CallToAction = () => {
           >
             <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
             <p className="text-orange-400 text-sm">
-              ⚡ Limited Availability: Only 3 spots remaining for March
+              ⚡ Limited Availability: Only 3 spots remaining for {HERO_CONFIG.AVAILABLE_DATE}
             </p>
           </motion.div>
         </motion.div>
