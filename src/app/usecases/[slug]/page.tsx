@@ -13,9 +13,9 @@ import JoinWaitlistButton from '@/components/common/JoinWaitlistButton';
 import { USE_CASES } from '@/constants/usecases';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -24,8 +24,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function UseCaseDetailPage({ params }: PageProps): JSX.Element {
-  const { slug } = params;
+export default async function UseCaseDetailPage({ params }: PageProps): Promise<JSX.Element> {
+  const { slug } = await params;
 
   // Find the use case
   const useCase = USE_CASES.find((uc) => uc.slug === slug);
